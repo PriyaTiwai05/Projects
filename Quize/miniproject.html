@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>College Mini Project - Quiz Portal</title>
+  <style>
+    :root{--accent:pink;--bg:#f7f8fb;--card:#ffffff}
+    *{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    body{margin:0;
+    background:var(--bg);color:#111}
+
+    header{background:linear-gradient(90deg,var(--accent),#2fb8ff);
+    color:#fff;padding:18px 20px}
+
+    .container{max-width:980px;margin:24px auto;
+    padding:0 16px}
+    h1{margin:0;font-size:20px}
+
+    .subtitle{opacity:.95;font-size:13px;margin-top:6px}
+
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(27,38,57,.08);cursor:pointer;transition:transform .14s ease,box-shadow .14s}
+    .card:hover{transform:translateY(-4px)}
+    .card h3{margin:0 0 6px 0}
+    .card p{margin:0;color:#555;font-size:13px}
+
+    /* Quiz area */
+    .quiz{display:none;margin-top:18px;
+      
+      background:var(--card);
+      padding:18px;border-radius:12px;
+      box-shadow:0 6px 18px rgba(27,38,57,.06)}
+
+    .q-head{display:flex;
+      
+      justify-content:space-between;
+      align-items:center}
+
+    .q-body{margin-top:14px}
+    .options{display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:12px}
+    .option{display:flex;
+      align-items:center;
+      gap:10px;padding:10px;
+      border-radius:8px;border:1px solid #e6e9ef}
+    .option input{transform:scale(1.05)}
+
+    .controls{display:flex;gap:8px;
+      justify-content:space-between;
+      margin-top:16px}
+    button{background:var(--accent);
+      color:#fff;border:0;
+      padding:8px 12px;border-radius:8px;
+      cursor:pointer}
+
+    button.ghost{background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(55,90,235,.12)}
+    .small{padding:6px 10px;
+      font-size:14px}
+
+    .result{display:none;
+      padding:18px;
+      border-radius:10px;
+      margin-top:16px}
+
+    .correct{color:green}
+    .wrong{color:red}
+
+    footer{margin:30px 0 80px;
+      color:#666;font-size:13px}
+
+    /* Responsive */
+    @media (max-width:520px)
+    {header{padding:14px} .card{padding:14px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>College Mini Project — Quiz Portal</h1>
+      <div class="subtitle">Category select : JEE / NEET / UPSC / GATE — sample PYQs </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="cards" id="categories">
+      
+      </div>
+    </section>
+
+    <section id="quiz-area" class="quiz" aria-hidden="true">
+      <div class="q-head">
+        <div>
+          <strong id="cat-title">Category</strong>
+          <div style="font-size:13px;color:#f25252" id="q-count">Question 1 / 5</div>
+        </div>
+        <div>
+          <button id="quit-btn" class="ghost small">Quit</button>
+          <button id="submit-btn" class="small">Submit</button>
+        </div>
+      </div>
+
+      <div class="q-body">
+        <div id="question-text" style="font-weight:600"></div>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="controls">
+        <div>
+          <button id="prev-btn" class="ghost">Previous</button>
+          <button id="next-btn">Next</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="font-size:13px;color:#555">Time left: <span id="timer">--:--</span></div>
+          <button id="review-btn" class="ghost">Review Answers</button>
+        </div>
+      </div>
+
+      <div id="result" class="result"></div>
+    </section>
+
+    
+  </main>
+
+  <script>
+    const QUESTIONS = {
+      "JEE": [
+        {q: "2000 ka 45% kitna hai?", options:["900","950","850","1000"], answer:0},
+        {q: "Newton ka third law kya kehta hai?", options:["Action = Reaction","Energy conservation","Inertia","F = ma"], answer:0},
+        {q: "If x^2 + y^2 = 25 and x = 3, then y = ?", options:["4","-4","±4","5"], answer:2},
+        {q: "Integral of sin x dx?", options:["-cos x + C","cos x + C","tan x + C","sin x + C"], answer:0},
+        {q: "Which is a vector quantity?", options:["Speed","Displacement","Temperature","Mass"], answer:1}
+      ],
+      "NEET": [
+        {q: "Human heart me kitne chambers hote hain?", options:["2","3","4","5"], answer:2},
+        {q: "DNA full form kya hai?", options:["Deoxyribonucleic acid","Deoxyribose Nucleic Acid","Deoxyribonucleic enzyme","None"], answer:0},
+        {q: "Photosynthesis mein primary pigment?", options:["Chlorophyll","Carotenoid","Xanthophyll","Anthocyanin"], answer:0},
+        {q: "Normal blood pressure approx?", options:["120/80 mmHg","140/90","100/70","160/100"], answer:0},
+        {q: "Which cell organelle does cellular respiration?", options:["Mitochondria","Chloroplast","Ribosome","Golgi"], answer:0}
+      ],
+      "UPSC": [
+        {q: "Indian Constitution adopted kab hui?", options:["26 January 1950","26 November 1950","15 August 1947","26 January 1949"], answer:0},
+        {q: "Fundamental Rights Article number?", options:["12-35","20-40","30-50","1-10"], answer:0},
+        {q: "Indian Parliament me total seats kitne hote hain (Lok Sabha approx)?", options:["545","400","350","600"], answer:0},
+        {q: "First Prime Minister of India?", options:["Jawaharlal Nehru","Gandhi","Sardar Patel","Dr. Ambedkar"], answer:0},
+        {q: "Which is part of the Union Executive?", options:["President","CM","Mayor","Governor"], answer:0}
+      ],
+      "GATE": [
+        {q: "Which of these is time complexity of binary search?", options:["O(log n)","O(n)","O(n log n)","O(1)"], answer:0},
+        {q: "Boolean algebra: x*x' = ?", options:["0","1","x","x'"], answer:0},
+        {q: "Ohm's law relates?", options:["V=IR","P=IV","E=mc2","F=ma"], answer:0},
+        {q: "Which data structure uses FIFO?", options:["Queue","Stack","Tree","Graph"], answer:0},
+        {q: "Laplace transform of 1 is?", options:["1/s","s","0","e^s"], answer:0}
+      ]
+    };
+
+    /***** App State *****/
+    let state = {
+      category: null,
+      questions: [],
+      current: 0,
+      answers: {}, // user answers: index by question idx
+      timerSec: 0,
+      timerId: null,
+      reviewMode: false
+    };
+
+    const categoriesEl = document.getElementById('categories');
+    const quizArea = document.getElementById('quiz-area');
+    const catTitle = document.getElementById('cat-title');
+    const qCount = document.getElementById('q-count');
+    const questionText = document.getElementById('question-text');
+    const optionsEl = document.getElementById('options');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const quitBtn = document.getElementById('quit-btn');
+    const timerEl = document.getElementById('timer');
+    const resultEl = document.getElementById('result');
+    const reviewBtn = document.getElementById('review-btn');
+
+    // create category cards
+    Object.keys(QUESTIONS).forEach(key => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<h3>${key}</h3><p>Sample PYQs — click to start test</p>`;
+      div.addEventListener('click', () => startCategory(key));
+      categoriesEl.appendChild(div);
+    });
+
+    function startCategory(cat){
+      state.category = cat;
+      // clone questions so original is safe
+      state.questions = JSON.parse(JSON.stringify(QUESTIONS[cat] || []));
+      state.current = 0;
+      state.answers = {};
+      state.reviewMode = false;
+      // set a timer: 10 minutes or adjust per category / question count
+      state.timerSec = state.questions.length * 60; // 1 minute per question
+      showQuiz();
+      renderQuestion();
+      startTimer();
+    }
+
+    function showQuiz(){
+      catTitle.textContent = state.category + ' Test';
+      quizArea.style.display = 'block';
+      quizArea.setAttribute('aria-hidden','false');
+      resultEl.style.display = 'none';
+      window.scrollTo({top: quizArea.offsetTop - 20, behavior:'smooth'});
+    }
+
+    function renderQuestion(){
+      const q = state.questions[state.current];
+      qCount.textContent = `Question ${state.current + 1} / ${state.questions.length}`;
+      questionText.textContent = q.q;
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const id = `opt-${idx}`;
+        const wrap = document.createElement('label');
+        wrap.className = 'option';
+        wrap.innerHTML = `
+          <input type="radio" name="answer" value="${idx}" ${state.answers[state.current]===idx? 'checked' : ''}>
+          <div style="flex:1">${opt}</div>
+        `;
+        wrap.querySelector('input').addEventListener('change', e => {
+          state.answers[state.current] = Number(e.target.value);
+        });
+        optionsEl.appendChild(wrap);
+      });
+
+      prevBtn.disabled = state.current === 0;
+      nextBtn.disabled = state.current === state.questions.length - 1;
+    }
+
+    prevBtn.addEventListener('click', ()=>{ state.current--; renderQuestion(); });
+    nextBtn.addEventListener('click', ()=>{ state.current++; renderQuestion(); });
+
+    submitBtn.addEventListener('click', submitQuiz);
+    quitBtn.addEventListener('click', ()=>{ if(confirm('Quit karna hai? Progress lost ho jayega.')) resetApp(); });
+    reviewBtn.addEventListener('click', ()=>{ state.reviewMode = true; showReview(); });
+
+    function submitQuiz(){
+      if(!confirm('Aap submit karna chahte hain?')) return;
+      stopTimer();
+      const total = state.questions.length;
+      let score = 0;
+      const details = [];
+      state.questions.forEach((q, idx) => {
+        const user = state.answers[idx];
+        const correct = q.answer;
+        if(user === correct) score++;
+        details.push({q:q.q, user, correct, options:q.options});
+      });
+
+      const percent = ((score/total)*100).toFixed(2);
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = `
+        <h3>Result</h3>
+        <p>Marks: <strong>${score} / ${total}</strong></p>
+        <p>Percentage: <strong>${percent}%</strong></p>
+        <p><button id='reviewNow' class='ghost small'>Review Answers</button> <button id='restart' class='small'>Restart</button></p>
+      `;
+
+      document.getElementById('restart').addEventListener('click', ()=>{ resetApp(); });
+      document.getElementById('reviewNow').addEventListener('click', ()=>{ state.reviewMode = true; showReview(details); });
+
+      // store basic result in localStorage (optional)
+      const stored = JSON.parse(localStorage.getItem('quiz-results') || '[]');
+      stored.push({category: state.category, score, total, percent, date: new Date().toISOString()});
+      localStorage.setItem('quiz-results', JSON.stringify(stored));
+    }
+
+    function showReview(details){
+      // if details passed, use it, else build from current state
+      if(!details){
+        details = state.questions.map((q, idx)=>({q:q.q, options:q.options, user: state.answers[idx], correct: q.answer}));
+      }
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = `<h3>Review</h3>`;
+      details.forEach((d, i)=>{
+        const div = document.createElement('div');
+        div.style.padding = '8px 0';
+        div.innerHTML = `
+          <div style='font-weight:600'>${i+1}. ${d.q}</div>
+        `;
+        d.options.forEach((opt, idx)=>{
+          const isUser = d.user === idx;
+          const isCorrect = d.correct === idx;
+          const span = document.createElement('div');
+          span.style.padding='6px';
+          span.style.borderRadius='6px';
+          span.textContent = opt + (isCorrect? ' (Correct)':'' ) + (isUser && !isCorrect? ' (Your answer)':'' ) + (isUser && isCorrect? ' (Your answer)':'' );
+          span.style.border = '1px solid #eee';
+          span.style.marginTop = '6px';
+          if(isCorrect) span.style.background = '#ecffef';
+          if(isUser && !isCorrect) span.style.background = '#fff0f0';
+          div.appendChild(span);
+        });
+        resultEl.appendChild(div);
+      });
+      resultEl.appendChild(document.createElement('br'));
+      const btn = document.createElement('button'); btn.textContent='Close Review'; btn.className='ghost';
+      btn.addEventListener('click', ()=>{ resultEl.style.display='none'; state.reviewMode=false; });
+      resultEl.appendChild(btn);
+    }
+
+    function resetApp(){
+      stopTimer();
+      quizArea.style.display = 'none';
+      quizArea.setAttribute('aria-hidden','true');
+      resultEl.style.display = 'none';
+      state = {category:null,questions:[],current:0,answers:{},timerSec:0,timerId:null,reviewMode:false};
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function startTimer(){
+      clearInterval(state.timerId);
+      updateTimerDisplay();
+      state.timerId = setInterval(()=>{ state.timerSec--; if(state.timerSec<=0){ clearInterval(state.timerId); alert('Time over! Submitting quiz.'); submitQuiz(); } updateTimerDisplay(); },1000);
+    }
+    function stopTimer(){ clearInterval(state.timerId); state.timerId = null; }
+    function updateTimerDisplay(){
+      const mm = String(Math.floor(state.timerSec/60)).padStart(2,'0');
+      const ss = String(state.timerSec%60).padStart(2,'0');
+      timerEl.textContent = `${mm}:${ss}`;
+    }
+
+    // optional: quick view of past results in console (or you can make a UI)
+    console.log('Previous stored results:', JSON.parse(localStorage.getItem('quiz-results') || '[]'));
+
+    // Accessibility small enhancement: keyboard navigation for options
+    document.addEventListener('keydown', (e)=>{
+      if(quizArea.style.display==='block'){
+        if(e.key==='ArrowRight') nextBtn.click();
+        if(e.key==='ArrowLeft') prevBtn.click();
+      }
+    });
+
+  </script>
+</body>
+</html>

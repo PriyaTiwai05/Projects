@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #5f2525;
+      padding: 40px;
+    }
+
+    form {
+      background: #d1a2a2;
+      padding: 25px;
+      max-width: 420px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .radio-group {
+      margin-top: 5px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+      margin-right: 15px;
+    }
+
+    span {
+      color: rgb(175, 37, 37);
+      font-size: 13px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <form onsubmit="return validateForm()">
+    <h2>Registration Form</h2>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name">
+    <span id="nameError"></span>
+
+    <label for="email">Email:</label>
+    <input type="text" id="email">
+    <span id="emailError"></span>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password">
+    <span id="passwordError"></span>
+
+    <label for="dob">DOB:</label>
+    <input type="date" id="dob">
+    <span id="dobError"></span>
+
+    <label for="city">City:</label>
+    <select id="city">
+      <option value="">-- Select City --</option>
+      <option value="pune">Pune</option>
+      <option value="varanasi">Varanasi</option>
+      <option value="mumbai">Mumbai</option>
+      <option value="hydrabad">Hyderabad</option>
+    </select>
+    <span id="cityError"></span>
+
+    <label>Program:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="PROGRAM" value="UG"> UG</label>
+      <label><input type="radio" name="PROGRAM" value="PG"> PG</label>
+      <label><input type="radio" name="PROGRAM" value="PHD"> PHD</label>
+    </div>
+    <span id="PROGRAMError"></span>
+
+    <label for="feedback">Feedback:</label>
+    <textarea id="feedback"></textarea>
+    <span id="feedbackError"></span>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    <script>
+    function validateForm() {
+      // read trimmed values
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const city = document.getElementById('city').value.trim();
+
+      // radio: selected PROGRAM or null
+      const programRadio = document.querySelector('input[name="PROGRAM"]:checked');
+      const PROGRAM = programRadio ? programRadio.value : '';
+
+      let valid = true;
+
+      // clear previous errors
+      document.getElementById('nameError').innerText = '';
+      document.getElementById('emailError').innerText = '';
+      document.getElementById('passwordError').innerText = '';
+      document.getElementById('cityError').innerText = '';
+      document.getElementById('PROGRAMError').innerText = '';
+
+      // validations
+      if (name === '') {
+        document.getElementById('nameError').innerText = 'Name is required';
+        valid = false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email === '') {
+        document.getElementById('emailError').innerText = 'Email is required';
+        valid = false;
+      } else if (!emailPattern.test(email)) {
+        document.getElementById('emailError').innerText = 'Enter a valid email address';
+        valid = false;
+      }
+
+if (password.length < 6) {
+        document.getElementById('passwordError').innerText = 'Password must be at least 6 characters';
+        valid = false;
+      }
+
+      if (city === '') {
+        document.getElementById('cityError').innerText = 'Please select your city';
+        valid = false;
+      }
+
+      if (PROGRAM === '') {
+        document.getElementById('PROGRAMError').innerText = 'Please select your program';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Form submitted successfully!');
+      }
+
+      // return false prevents submission; true allows it
+      return valid;
+    }
+  </script>
+</body>
+</html>
+    
+</body>
+</html>

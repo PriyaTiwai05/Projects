@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechGrow Coaching</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f3f2;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    #HEADING {
+      background: linear-gradient(135deg, #6b0f1a, #b91372);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      padding: 25px 0;
+      color: #fff;
+    }
+
+    #head {
+      font-size: 70px;
+      letter-spacing: 2px;
+    }
+
+    #subhead {
+      font-size: 20px;
+      color: #f1d6e2;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #5a0035;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      margin: 12px 18px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: #f4b3c2;
+      color: #3b0a24;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 100px;
+    }
+
+    #home {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    #home img {
+      width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    #home .content {
+      max-width: 600px;
+    }
+
+    #home h1 {
+      font-size: 65px;
+      color: #5a0035;
+    }
+
+    #home p {
+      font-size: 20px;
+      color: #3a2a2a;
+      margin-top: 20px;
+    }
+
+    /* About */
+    #about {
+      background-color: #ffe8f2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-radius: 20px;
+      padding: 60px;
+      gap: 40px;
+    }
+
+    #about img {
+      width: 450px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    #about .text {
+      flex: 1;
+    }
+
+    #about h2 {
+      color: #5a0035;
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    #about p {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    /* Programs */
+    #programs {
+      text-align: center;
+    }
+
+    #programs h2 {
+      color: #5a0035;
+      font-size: 45px;
+      margin-bottom: 40px;
+    }
+
+    .program-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .box {
+      background-color: #f9e2e2;
+      border-radius: 20px;
+      padding: 25px;
+      width: 320px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .box img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .box h3 {
+      color: #5a0035;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .box p {
+      font-size: 16px;
+      color: #333;
+    }
+
+    /* Admissions */
+    #admissions {
+      background-color: #fbe5d6;
+      border-radius: 20px;
+      padding: 50px;
+    }
+
+    #admissions h3 {
+      color: #5a0035;
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    #admissions ul {
+      margin-left: 40px;
+    }
+
+    #admissions li {
+      margin-bottom: 10px;
+    }
+
+    /* Contact */
+    #contact {
+      background-color: #5a0035;
+      color: #fff8f8;
+      border-radius: 20px;
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    #contact a {
+      color: #ffe8f2;
+      text-decoration: none;
+    }
+
+    #contact a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #3b0a24;
+      color: #f4d7d7;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div id="HEADING">
+    <h1 id="head"><b>TechGrow Coaching</b></h1>
+    <h4 id="subhead">From Basics to Brilliance — Master Coding</h4>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home -->
+  <section id="home">
+    <img src="home page.jpeg" alt="Home Page Image" />
+    <div class="content">
+      <h1>Welcome</h1>
+      <p>
+        Learn programming from scratch with expert mentors. Build real-world projects, improve your logic, and become job-ready for the tech world.
+      </p>
+      <p>
+        We believe every student can code. With hands-on training, small batches, and expert guidance, we make coding fun and easy!
+      </p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="text">
+      <h2>About Us</h2>
+      <p>
+        Welcome to TechGrow Coaching, your trusted online platform for learning programming and building a successful tech career.
+      </p>
+      <p>
+        At TechGrow, we help students gain strong coding skills, clear concepts, and real-world project experience. Our courses cover C, C++, Python, Web Development, and more.
+      </p>
+      <p>
+        We focus on practical learning with live sessions, coding exercises, and personalized mentorship.
+      </p>
+    </div>
+    <img src="about page.jpeg" alt="About Image" />
+  </section>
+
+  <!-- Programs -->
+  <section id="programs">
+    <h2>Programs Offered</h2>
+    <div class="program-grid">
+      <div class="box">
+        <img src="Cdevelopment.jpeg" alt="C Programming" />
+        <h3>C Programming</h3>
+        <p>Learn coding basics and logic building with C — the foundation of programming.</p>
+      </div>
+
+      <div class="box">
+        <img src="CPpdevelopment.jpeg" alt="C++ with DSA" />
+        <h3>C++ with DSA</h3>
+        <p>Master Data Structures & Algorithms using C++ to boost your placement skills.</p>
+      </div>
+
+      <div class="box">
+        <img src="pytgon_development.jpeg" alt="Python Programming" />
+        <h3>Python Programming</h3>
+        <p>Explore Python — from basic scripts to AI and automation projects.</p>
+      </div>
+
+      <div class="box">
+        <img src="WEB DEVELPMENT.jpeg" alt="Web Development" />
+        <h3>Web Development</h3>
+        <p>Build modern, responsive websites using HTML, CSS, and JavaScript.</p>
+      </div>
+
+      <div class="box">
+        <img src="FULL STACK DEVELOPMENT.jpeg" alt="Full Stack Development" />
+        <h3>Full Stack Development</h3>
+        <p>Learn both front-end and back-end skills to become a complete web developer.</p>
+      </div>
+
+      <div class="box">
+        <img src="java_development.jpeg" alt="Java Programming" />
+        <h3>Java Programming</h3>
+        <p>Understand OOP concepts and develop applications or Android projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions -->
+  <section id="admissions">
+    <h3>Admissions</h3>
+    <p>Admissions are open for the academic year. Apply before <b>March 31, 2026.</b></p>
+    <br />
+    <p><b>Admission Criteria:</b></p>
+    <ul>
+      <li>Minimum 60% aggregate in qualifying examination</li>
+      <li>Coaching-specific tests</li>
+      <li>Personal interview and document verification</li>
+    </ul>
+    <br />
+    <p>Scholarships are available for meritorious and deserving students.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h3>Contact Us</h3>
+    <p><b>TechGrow Coaching, Lanka, Varanasi</b></p>
+    <p>Phone: +91 9999999999</p>
+    <p>
+      Email:
+      <a href="mailto:coTechGrowaching@gmail.com">coTechGrowaching@gmail.com</a>
+    </p>
+    <p>
+      Website:
+      <a href="https://tech.coaching.www.com" target="_blank" rel="noopener noreferrer">tech.coaching.www.com</a>
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2025 D Y Patil International University, Pune. All Rights Reserved.
+  </footer>
+</body>
+</html>
